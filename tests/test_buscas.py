@@ -21,7 +21,7 @@ MAPA_SEM_SAIDA = [
     "....G",
 ]
 
-# Parede na frente de G: a Gulosa desce em direção a G e precisa dar a volta.
+# Parede na frente de G: a Gulosa desce em direção a G e precisa dar a volta
 MAPA_ARMADILHA = [
     "S...#",
     ".....",
