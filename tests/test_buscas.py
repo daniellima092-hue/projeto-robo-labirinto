@@ -83,6 +83,16 @@ class TestBuscas(unittest.TestCase):
         a_estrela.buscar()
         self.assertLess(a_estrela.nos_expandidos, bfs.nos_expandidos)
 
+    def test_a_estrela_no_mapa_aberto_expande_so_o_caminho(self):
+        # Sem paredes, todas as células têm o mesmo f(n); o desempate por h(n)
+        # faz o A* seguir direto até G em vez de se espalhar como a BFS.
+        aberto = ["S....", ".....", ".....", ".....", "....G"]
+        bfs = BuscaLargura(Problema(Labirinto(aberto)))
+        a_estrela = BuscaAEstrela(Problema(Labirinto(aberto)))
+        self.assertEqual(len(a_estrela.buscar()), len(bfs.buscar()))
+        self.assertEqual(a_estrela.nos_expandidos, 8)
+        self.assertGreater(bfs.nos_expandidos, a_estrela.nos_expandidos)
+
     def test_dfs_nao_garante_o_menor_caminho(self):
         bfs = BuscaLargura(criar_problema_do_arquivo()).buscar()
         dfs = BuscaProfundidade(criar_problema_do_arquivo()).buscar()
