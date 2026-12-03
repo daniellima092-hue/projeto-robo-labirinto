@@ -71,6 +71,8 @@ Para cada algoritmo, o programa mostra o tamanho do caminho, o número de nós e
 python -m unittest discover tests
 ```
 
+![Saída dos testes](docs/prints/testes.png)
+
 ## Estrutura
 
 ```
@@ -121,6 +123,8 @@ S..#......
 ....#****G
 ```
 
+![Saída do programa no mapa1](docs/prints/mapa1-sucesso.png)
+
 ### Exemplo de falha: objetivo inalcançável (mapa2)
 
 G está cercado por paredes. Os quatro algoritmos expandem as 65 células que dá para alcançar a partir de S e terminam sem caminho.
@@ -140,6 +144,8 @@ S..#......
 .##...####
 ....#...#G
 ```
+
+![Saída do programa no mapa2](docs/prints/mapa2-falha.png)
 
 ### Exemplo de falha: a Gulosa não encontra o menor caminho (mapa3)
 
@@ -161,6 +167,8 @@ S.........                      S.........
 ********#G                      ........#G
 ```
 
+![Saída do programa no mapa3](docs/prints/mapa3-falha-gulosa.png)
+
 ### Exemplo de falha: a DFS não encontra o menor caminho (mapa4)
 
 Sem paredes, a DFS segue sempre o último vizinho que entrou na pilha e percorre o mapa em zigue-zague. O caminho tem 90 passos, e o menor tem 18.
@@ -180,6 +188,8 @@ S*********
 **********
 .........G
 ```
+
+![Saída do programa no mapa4](docs/prints/mapa4-falha-DFS.png)
 
 ### Análise
 
