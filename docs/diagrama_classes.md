@@ -41,7 +41,10 @@ classDiagram
     Busca <|-- BuscaAEstrela
 ```
 
-- **Labirinto:** grade 10x10 com paredes, início `S` e objetivo `G`.
-- **No:** posição, nó pai e custo; `caminho()` reconstrói o trajeto.
-- **Problema:** estado inicial, teste de objetivo e ações.
-- **Busca:** classe abstrata; cada subclasse implementa `buscar()` com uma fronteira diferente (BFS: fila, DFS: pilha, Gulosa: h(n), A\*: g(n) + h(n), ambas com distância de Manhattan).
+`Labirinto` guarda a grade 10x10 com as paredes, o início `S` e o objetivo `G`.
+
+`No` guarda a posição, o nó pai e o custo. O método `caminho()` volta pelos pais para montar o trajeto.
+
+`Problema` define o estado inicial, o teste de objetivo e as ações.
+
+`Busca` é abstrata. Cada subclasse implementa `buscar()` com uma fronteira diferente: fila na BFS, pilha na DFS, prioridade por h(n) na Gulosa e por g(n) + h(n) no A\*. As duas últimas usam a distância de Manhattan como h(n).

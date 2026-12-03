@@ -4,14 +4,14 @@ Projeto da disciplina de Inteligência Artificial do Instituto Federal de Sergip
 
 ## Descrição
 
-Um robô precisa sair da posição inicial **S** e chegar ao objetivo **G** em um labirinto 10x10 com paredes (`#`). A cada passo ele se move uma célula para cima, para baixo, para a esquerda ou para a direita, e cada passo custa 1.
+Um robô sai da posição inicial `S` e precisa chegar ao objetivo `G` em um labirinto 10x10 com paredes (`#`). A cada passo ele anda uma célula para cima, para baixo, para a esquerda ou para a direita, e cada passo custa 1.
 
-O programa resolve o mesmo labirinto com quatro algoritmos de busca e compara o **tamanho do caminho** encontrado e o **número de nós expandidos**:
+O programa resolve o mesmo labirinto com quatro algoritmos de busca e compara o tamanho do caminho encontrado e o número de nós expandidos:
 
-- **Busca em Largura (BFS):** usa uma fila.
-- **Busca em Profundidade (DFS):** usa uma pilha.
-- **Busca Gulosa:** escolhe o nó com menor h(n).
-- **A\*:** escolhe o nó com menor f(n) = g(n) + h(n).
+- Busca em Largura (BFS), com a fronteira em fila.
+- Busca em Profundidade (DFS), com a fronteira em pilha.
+- Busca Gulosa, que expande primeiro o nó com menor h(n).
+- A\*, que expande primeiro o nó com menor f(n) = g(n) + h(n).
 
 A heurística h(n) é a distância de Manhattan até o objetivo.
 
@@ -94,13 +94,13 @@ projeto-robo-labirinto/
 
 ### Tabela comparativa
 
-Cada célula mostra **passos do caminho / nós expandidos**.
+Cada célula mostra passos do caminho / nós expandidos.
 
 | Algoritmo | mapa1 | mapa2 | mapa3 | mapa4 |
 |---|---|---|---|---|
 | BFS | 18 / 57 | sem caminho / 65 | 18 / 91 | 18 / 99 |
 | DFS | 36 / 66 | sem caminho / 65 | 18 / 91 | 90 / 90 |
-| Gulosa | 18 / 19 | sem caminho / 65 | **34** / 61 | 18 / 18 |
+| Gulosa | 18 / 19 | sem caminho / 65 | 34 / 61 | 18 / 18 |
 | A* | 18 / 19 | sem caminho / 65 | 18 / 82 | 18 / 18 |
 
 ### Exemplo de sucesso: BFS no mapa1
@@ -123,7 +123,7 @@ S..#......
 
 ### Exemplo de falha: objetivo inalcançável (mapa2)
 
-G está cercado por paredes. Os quatro algoritmos exploram todas as 65 células que dá para alcançar a partir de S e terminam sem caminho.
+G está cercado por paredes. Os quatro algoritmos expandem as 65 células que dá para alcançar a partir de S e terminam sem caminho.
 
 ```
 == BFS (Largura)
@@ -143,7 +143,7 @@ S..#......
 
 ### Exemplo de falha: a Gulosa não encontra o menor caminho (mapa3)
 
-A Gulosa desce em direção a G porque cada passo diminui a distância de Manhattan. Ela bate na parede, precisa subir e dar a volta, e faz 34 passos. O A* soma o custo já percorrido, g(n), e encontra o caminho de 18 passos.
+A Gulosa desce pela coluna da esquerda e segue pela última linha, porque cada um desses passos diminui a distância de Manhattan. Perto de G ela encontra a parede, sobe até a segunda linha para contorná-la e termina com 34 passos. O A* também soma o custo já percorrido, g(n), e por isso fica com o caminho de 18 passos pela segunda linha.
 
 ```
 == Gulosa                       == A*
@@ -163,7 +163,7 @@ S.........                      S.........
 
 ### Exemplo de falha: a DFS não encontra o menor caminho (mapa4)
 
-Sem paredes, a DFS vai sempre pelo vizinho mais recente e percorre o mapa em zigue-zague: 90 passos, quando o menor caminho tem 18.
+Sem paredes, a DFS segue sempre o último vizinho que entrou na pilha e percorre o mapa em zigue-zague. O caminho tem 90 passos, e o menor tem 18.
 
 ```
 == DFS (Profundidade)
@@ -183,11 +183,15 @@ S*********
 
 ### Análise
 
-- **BFS** sempre encontra o menor caminho, porque explora o labirinto em camadas, mas expande muitos nós.
-- **DFS** não garante o menor caminho. O resultado depende da ordem em que os vizinhos são visitados (mapa1 e mapa4). No mapa3 ela teve sorte e achou o menor caminho.
-- **Gulosa** costuma expandir poucos nós, mas olha só o h(n). Por isso cai em armadilhas como a do mapa3.
-- **A\*** encontra o menor caminho, como a BFS, e expande menos nós, porque a distância de Manhattan nunca superestima o custo real. Em caso de empate no f(n), ele prefere o nó com menor h(n), o que evita espalhar a busca no mapa4.
-- Quando não existe caminho (mapa2), todos os algoritmos precisam explorar toda a área alcançável antes de concluir.
+A BFS explora o labirinto em camadas, uma distância de cada vez. Por isso sempre encontra o menor caminho, mas expande muitos nós: 99 no mapa4.
+
+A DFS não garante o menor caminho, porque o resultado depende da ordem em que os vizinhos entram na pilha. No mapa1 ela fez 36 passos e no mapa4 fez 90. No mapa3 ela acertou os 18 passos por acaso.
+
+A Gulosa costuma expandir poucos nós, mas só considera h(n), sem contar quanto já andou. No mapa3 isso a levou para perto da parede e custou 16 passos a mais.
+
+O A\* também encontra o menor caminho, porque a distância de Manhattan nunca é maior que o custo real. Ele expande menos nós que a BFS porque h(n) puxa a busca na direção de G. Quando dois nós empatam no f(n), ele expande antes o de menor h(n). Sem esse desempate, no mapa4 ele se espalharia como a BFS.
+
+Quando não existe caminho (mapa2), todos os algoritmos expandem a área inteira que dá para alcançar antes de concluir que G é inalcançável.
 
 ### Limitações
 
