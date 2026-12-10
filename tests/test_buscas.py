@@ -70,6 +70,22 @@ class TestBuscas(unittest.TestCase):
                 self.assertIsNone(busca.buscar())
                 self.assertEqual(busca.nos_expandidos, 1)
 
+    def test_objetivo_vizinho_do_inicio_retorna_caminho_de_um_passo(self):
+        for classe in TODAS_AS_BUSCAS:
+            with self.subTest(busca=classe.__name__):
+                busca = classe(Problema(Labirinto(["SG"])))
+                self.assertEqual(busca.buscar(), [(0, 0), (0, 1)])
+                self.assertEqual(busca.nos_expandidos, 1)
+
+    def test_buscar_duas_vezes_nao_acumula_nos_expandidos(self):
+        for classe in TODAS_AS_BUSCAS:
+            with self.subTest(busca=classe.__name__):
+                busca = classe(criar_problema_do_arquivo())
+                busca.buscar()
+                primeira = busca.nos_expandidos
+                busca.buscar()
+                self.assertEqual(busca.nos_expandidos, primeira)
+
     def test_bfs_e_a_estrela_encontram_caminho_do_mesmo_tamanho(self):
         bfs = BuscaLargura(criar_problema_do_arquivo()).buscar()
         a_estrela = BuscaAEstrela(criar_problema_do_arquivo()).buscar()

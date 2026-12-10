@@ -10,6 +10,7 @@ class BuscaLargura(Busca):
     """Fronteira em fila: expande primeiro os nós mais antigos."""
 
     def buscar(self):
+        self._nos_expandidos = 0
         fronteira = deque([No(self.problema.estado_inicial())])
         explorados = set()
         while fronteira:

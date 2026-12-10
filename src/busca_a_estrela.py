@@ -14,6 +14,7 @@ class BuscaAEstrela(Busca):
     """
 
     def buscar(self):
+        self._nos_expandidos = 0
         objetivo = self.problema.labirinto.objetivo
         inicio = No(self.problema.estado_inicial())
         contador = 0

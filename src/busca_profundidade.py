@@ -8,6 +8,7 @@ class BuscaProfundidade(Busca):
     """Fronteira em pilha: expande primeiro o nó mais recente."""
 
     def buscar(self):
+        self._nos_expandidos = 0
         fronteira = [No(self.problema.estado_inicial())]
         explorados = set()
         while fronteira:

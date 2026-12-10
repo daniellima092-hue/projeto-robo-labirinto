@@ -44,6 +44,18 @@ class TestLabirinto(unittest.TestCase):
         with self.assertRaises(ValueError):
             Labirinto(["S..", "...", "..."])
 
+    def test_mapa_vazio_gera_erro(self):
+        with self.assertRaises(ValueError):
+            Labirinto([])
+
+    def test_mapa_sem_inicio_gera_erro(self):
+        with self.assertRaises(ValueError):
+            Labirinto(["...", "...", "..G"])
+
+    def test_mapa_com_dois_inicios_gera_erro(self):
+        with self.assertRaises(ValueError):
+            Labirinto(["S.S", "...", "..G"])
+
     def test_mapa_com_linhas_de_tamanhos_diferentes_gera_erro(self):
         with self.assertRaises(ValueError):
             Labirinto(["S..", "..", "..G"])
